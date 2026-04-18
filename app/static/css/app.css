@@ -19,6 +19,11 @@
     --radius-lg: 24px;
     --radius-md: 16px;
     --radius-sm: 12px;
+    --arcade-bg: #14092f;
+    --arcade-bg-2: #261247;
+    --arcade-pink: #ff4f88;
+    --arcade-cyan: #4ff7ff;
+    --arcade-lime: #d8ff47;
 }
 
 * {
@@ -63,12 +68,75 @@ button:focus-visible {
 
 .screen-start {
     animation: pop-in 360ms ease-out;
+    background:
+        radial-gradient(circle at 14% 18%, rgba(255, 82, 143, 0.2), transparent 21rem),
+        radial-gradient(circle at 86% 16%, rgba(79, 247, 255, 0.2), transparent 22rem),
+        radial-gradient(circle at 50% 100%, rgba(216, 255, 71, 0.11), transparent 17rem),
+        linear-gradient(180deg, #1a0d39 0%, #12072b 100%);
 }
 
 .start-wrap {
-    width: min(100%, 30rem);
+    width: min(100%, 56rem);
+}
+
+.arcade-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    padding: clamp(1.15rem, 3vw, 2.2rem);
+    background:
+        linear-gradient(145deg, rgba(41, 21, 80, 0.96), rgba(18, 8, 44, 0.97)),
+        linear-gradient(170deg, var(--arcade-bg) 0%, var(--arcade-bg-2) 100%);
+    box-shadow:
+        0 0 0 1px rgba(79, 247, 255, 0.22) inset,
+        0 24px 56px rgba(8, 2, 18, 0.45);
+    color: #f7f1ff;
     display: grid;
     gap: 1rem;
+    isolation: isolate;
+}
+
+.arcade-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 68%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.arcade-glow {
+    position: absolute;
+    width: 14rem;
+    height: 14rem;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.45;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.arcade-glow-a {
+    top: -4.5rem;
+    left: -3.2rem;
+    background: var(--arcade-pink);
+}
+
+.arcade-glow-b {
+    right: -3rem;
+    bottom: -6rem;
+    background: var(--arcade-cyan);
+}
+
+.hero-kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
 }
 
 .brand-chip {
@@ -76,26 +144,54 @@ button:focus-visible {
     align-items: center;
     gap: 0.4rem;
     width: fit-content;
-    padding: 0.35rem 0.8rem;
+    padding: 0.38rem 0.82rem;
     border-radius: 999px;
-    background: var(--surface-soft);
-    border: 1px solid var(--line);
-    color: var(--muted);
+    background: rgba(79, 247, 255, 0.15);
+    border: 1px solid rgba(79, 247, 255, 0.35);
+    color: #dffeff;
     font-size: 0.82rem;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-token {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: #402d00;
+    background: linear-gradient(180deg, #ffe86e, #ffc93e);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.26) inset;
 }
 
 .brand-title {
-    margin: 0.2rem 0 0;
-    font-size: clamp(2.1rem, 8vw, 3.3rem);
-    line-height: 1;
+    margin: 0.15rem 0 0;
+    font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+    font-size: clamp(2.6rem, 9vw, 5rem);
+    line-height: 0.92;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff5d6;
+    text-shadow:
+        0 0 0.25rem rgba(255, 228, 122, 0.7),
+        0 0 1.1rem rgba(255, 228, 122, 0.35);
 }
 
 .brand-subtitle {
     margin: 0;
-    color: var(--muted);
-    font-size: 1rem;
+    max-width: 38ch;
+    color: #f6eaff;
+    font-size: 1.03rem;
+    line-height: 1.45;
+}
+
+.start-instructions {
+    background: rgba(255, 249, 236, 0.98);
+    border-color: #ffd4a2;
 }
 
 .card {
@@ -139,6 +235,19 @@ button:focus-visible {
     font-weight: 700;
 }
 
+.hero-actions {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.hero-note {
+    margin: 0;
+    color: rgba(244, 234, 255, 0.86);
+    font-size: 0.86rem;
+    text-align: center;
+    letter-spacing: 0.02em;
+}
+
 .btn {
     cursor: pointer;
     display: inline-flex;
@@ -157,14 +266,16 @@ button:focus-visible {
 
 .btn-primary {
     width: 100%;
-    padding: 0.92rem 1rem;
-    background: var(--brand);
-    color: #fff;
+    padding: 1rem 1rem;
+    background: linear-gradient(180deg, #ff6d95 0%, #ff3f7f 100%);
+    color: #fff9e4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     box-shadow: var(--shadow-lift);
 }
 
 .btn-primary:hover {
-    background: var(--brand-strong);
+    background: linear-gradient(180deg, #ff84a6 0%, #ff4f88 100%);
 }
 
 .btn-ghost {
@@ -360,6 +471,36 @@ button:focus-visible {
     color: var(--muted);
 }
 
+.reveal-1,
+.reveal-2,
+.reveal-3,
+.reveal-4,
+.reveal-5 {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: reveal-up 520ms cubic-bezier(0.2, 0.85, 0.25, 1) forwards;
+}
+
+.reveal-1 {
+    animation-delay: 70ms;
+}
+
+.reveal-2 {
+    animation-delay: 140ms;
+}
+
+.reveal-3 {
+    animation-delay: 210ms;
+}
+
+.reveal-4 {
+    animation-delay: 280ms;
+}
+
+.reveal-5 {
+    animation-delay: 350ms;
+}
+
 @keyframes pop-in {
     from {
         opacity: 0;
@@ -371,9 +512,39 @@ button:focus-visible {
     }
 }
 
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @media (min-width: 700px) {
     .screen {
         padding: 1.4rem;
+    }
+
+    .arcade-hero {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 1.1rem 1.3rem;
+        padding: 2rem;
+    }
+
+    .hero-kicker-row,
+    .brand-title,
+    .brand-subtitle,
+    .hero-actions {
+        grid-column: 1;
+    }
+
+    .start-instructions {
+        grid-column: 2;
+        grid-row: 1 / span 4;
+        align-self: center;
     }
 
     .game-title {
@@ -390,6 +561,22 @@ button:focus-visible {
 
     .cell-text {
         font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 430px) {
+    .arcade-hero {
+        border-radius: 24px;
+        padding: 1rem;
+    }
+
+    .brand-title {
+        font-size: clamp(2.2rem, 14vw, 3.2rem);
+    }
+
+    .hero-token {
+        width: 1.95rem;
+        height: 1.95rem;
     }
 }
 
