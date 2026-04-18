@@ -32,6 +32,27 @@ tests/
 └── test_game_logic.py  # Game logic unit tests
 ```
 
+## Design Guide
+
+When implementing or updating UI in this project, follow these principles:
+
+- Keep interfaces minimal: clear hierarchy, simple copy, and intentional spacing.
+- Preserve playful tone: use warm accents, subtle motion, and friendly microcopy.
+- Prioritize board readability: maintain clear square states (default, marked, winning, free space).
+- Preserve interaction flow: do not break HTMX targets/swaps or server-rendered component boundaries.
+- Keep mobile-first layouts: ensure controls and board remain usable on small screens.
+- Use semantic class naming for new styles; avoid over-expanding one-off utility classes.
+- Maintain visible focus states and adequate contrast for accessibility.
+- Prefer small, incremental visual changes over broad rewrites unless explicitly requested.
+
+For design changes, edit these files first:
+
+- `app/static/css/app.css` for tokens, components, and layout styles
+- `app/templates/components/start_screen.html` for entry experience
+- `app/templates/components/game_screen.html` for gameplay structure
+- `app/templates/components/bingo_board.html` for square states and board behavior
+- `app/templates/components/bingo_modal.html` for win feedback UI
+
 ## Key Commands
 
 ```bash
